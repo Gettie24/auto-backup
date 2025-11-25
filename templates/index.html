@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automatic File Backup System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Automatic File Backup System</h1>
+        <p class="status"> Status: <strong>{{ status }}</strong></p>
+
+        <div class="buttons">
+            <form action="{{ url_for('start_monitor') }}" method="post">
+             <button type="submit" class="start"> Start Monitor</button>
+            </form>
+            <form action="{{ url_for('stop_monitor') }}" method="post">
+             <button type="submit" class="stop"> Stop Monitor</button>
+            </form>
+
+            <a href="{{ url_for('settings') }}" class="settings"> Settings</a>
+            <a href="{{ url_for('history') }}" class="history"> View History</a>
+        </div>
+
+        <div class="info">
+            <h3>Current Configuration</h3>
+            <p><strong>Watch Folder:</strong> {{ cfg.watch_folder or 'Not set' }}</p>
+            <p><strong>Backup Mode:</strong> {{ cfg.backup_mode }}</p>
+            <p><strong>Drive Folder ID:</strong> {{ cfg.gdrive_folder_id or 'Not set' }}</p>
+        </div>
+
+        <footer>
+            <p>© 2025 Automatic File Backup System by Getrude</p>
+        </footer>
+    </div>
+</body>
+</html>

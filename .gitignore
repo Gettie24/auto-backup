@@ -1,0 +1,8 @@
+credential.json
+token.pickle
+config.json
+history.json
+history_meta.json
+venv/
+__pycache__/
+monitor.log

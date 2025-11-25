@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Backup History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1> Backup History</h1>
+
+        {% if rows %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Path</th>
+                        <th>Google Drive Link</th>
+                        <th>Status</th>
+                        <th>Last Modified</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.src_path }}</td>
+                            <td>
+                                {% if row.backup_ref %}
+                                    <a href="{{ row.backup_ref }}" target="_blank">Open File</a>
+                                {% else %}
+                                    <em>Not available</em>
+                                {% endif %}
+                            </td>
+                            <td>{{ row.status }}</td>
+                            <td>
+                                {% if row.timestamp %}
+                                    {{ row.timestamp | int | datetimeformat }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No backup history available yet.</p>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}" class="back">← Back to Dashboard</a>
+    </div>
+
+    <footer>
+        <p>© 2025 Automatic File Backup System by Getrude</p>
+    </footer>
+</body>
+</html>
